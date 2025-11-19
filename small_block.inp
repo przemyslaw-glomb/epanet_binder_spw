@@ -1,0 +1,76 @@
+[TITLE]
+; Small residential block - two branching cul-de-sacs
+; One source (reservoir), 10 junctions, 10 pipes
+; J2 is the split; upper branch is longer than lower branch
+
+[JUNCTIONS]
+;ID    Elev   Demand     Pattern
+ J1    100    0
+ J2     99    0
+ J3     98    0.0008
+ J4     97    0.0007
+ J5     96    0.0006
+ J6     95    0.0005
+ J7     94    0.0005
+ J8     99    0.0006
+ J9     98    0.0004
+ J10    97    0.0004
+
+[RESERVOIRS]
+;ID    Head   Pattern
+ R1    250
+
+[PIPES]
+;ID    Node1  Node2  Length  Diameter  Roughness  MinorLoss  Status
+ P1    R1     J1     110     150       130        0          Open
+ P2    J1     J2     125     150       130        0          Open
+
+ ; Upper (longer) branch
+ P3    J2     J3     110     125       130        0          Open
+ P4    J3     J4     110     125       130        0          Open
+ P5    J4     J5     105     100       130        0          Open
+ P6    J5     J6     100     100       130        0          Open
+ P7    J6     J7     100      80       130        0          Open
+
+ ; Lower (shorter) branch
+ P8    J2     J8     130     100       130        0          Open
+ P9    J8     J9     110      80       130        0          Open
+ P10   J9     J10    100      80       130        0          Open
+
+[OPTIONS]
+ UNITS      CMH
+ HEADLOSS   H-W
+
+[TIMES]
+ Duration            0
+ Hydraulic Timestep  1:00
+ Pattern Timestep    1:00
+ Report Timestep     1:00
+ Start ClockTime     0:00
+
+[REPORT]
+ Status              Yes
+ Summary             Yes
+ Page                0
+ Nodes               All
+ Links               All
+
+[COORDINATES]
+;ID    X       Y
+ R1     0       0
+ J1   100      40
+ J2   220      80
+
+ ; Upper branch (longer, bending gently upward)
+ J3   320     120
+ J4   420     160
+ J5   520     190
+ J6   620     210
+ J7   720     220
+
+ ; Lower branch (shorter, bending downward)
+ J8   320       0
+ J9   420     -40
+ J10  520     -60
+
+[END]
